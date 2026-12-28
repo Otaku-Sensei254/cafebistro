@@ -1,6 +1,7 @@
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { FiInstagram, FiFacebook } from 'react-icons/fi';
 import { BUSINESS } from '../data/menuData';
+import { PAGE_BANNERS } from '../utils/menuImages';
 import './Contact.css';
 
 function XLogo({ size = 18 }) {
@@ -14,8 +15,11 @@ function XLogo({ size = 18 }) {
 export default function Contact() {
   return (
     <div className="contact-page">
-      <header className="contact-page-header">
-        <span className="eyebrow">Find Us</span>
+      <header
+        className="page-hero-banner"
+        style={{ backgroundImage: `url(${PAGE_BANNERS.contact})` }}
+      >
+        <span className="eyebrow eyebrow-light">Find Us</span>
         <h1>Contact Us</h1>
         <p>Visit us at {BUSINESS.location}, {BUSINESS.city}.</p>
       </header>

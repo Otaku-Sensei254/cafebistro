@@ -289,8 +289,16 @@ export const StaggeredMenu = ({
     }
   }, [changeMenuColorOnOpen, menuButtonColor, openMenuButtonColor]);
 
-  const closeMenu = useCallback(() => {
+  const closeMenu = useCallback((restoreFocus = false) => {
     if (openRef.current) {
+      const panel = panelRef.current;
+      if (panel && document.activeElement && panel.contains(document.activeElement)) {
+        if (restoreFocus && toggleBtnRef.current) {
+          toggleBtnRef.current.focus();
+        } else {
+          document.activeElement.blur();
+        }
+      }
       openRef.current = false;
       setOpen(false);
       onMenuClose?.();
@@ -313,7 +321,7 @@ export const StaggeredMenu = ({
 
   const toggleMenu = useCallback(() => {
     if (openRef.current) {
-      closeMenu();
+      closeMenu(true);
     } else {
       openMenu();
     }
@@ -324,7 +332,7 @@ export const StaggeredMenu = ({
     if (externalOpen && !openRef.current) {
       openMenu();
     } else if (!externalOpen && openRef.current) {
-      closeMenu();
+      closeMenu(false);
     }
   }, [externalOpen, openMenu, closeMenu]);
 
@@ -333,7 +341,7 @@ export const StaggeredMenu = ({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') closeMenu();
+      if (e.key === 'Escape') closeMenu(true);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
@@ -352,7 +360,7 @@ export const StaggeredMenu = ({
         toggleBtnRef.current &&
         !toggleBtnRef.current.contains(event.target)
       ) {
-        closeMenu();
+        closeMenu(false);
       }
     };
 
@@ -383,7 +391,7 @@ export const StaggeredMenu = ({
       <div
         className={`sm-backdrop${open ? ' visible' : ''}`}
         aria-hidden="true"
-        onClick={closeMenu}
+        onClick={() => closeMenu(true)}
       />
 
       <div ref={preLayersRef} className="sm-prelayers" aria-hidden="true">
@@ -434,7 +442,7 @@ export const StaggeredMenu = ({
         id="staggered-menu-panel"
         ref={panelRef}
         className="staggered-menu-panel"
-        aria-hidden={!open}
+        inert={!open}
       >
         <div className="sm-panel-inner">
           <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
@@ -450,7 +458,7 @@ export const StaggeredMenu = ({
                         to={it.link}
                         aria-label={it.ariaLabel || it.label}
                         data-index={idx + 1}
-                        onClick={closeMenu}
+                        onClick={() => closeMenu(false)}
                       >
                         <span className="sm-panel-itemLabel">{it.label}</span>
                       </Link>
@@ -460,7 +468,7 @@ export const StaggeredMenu = ({
                         href={it.link}
                         aria-label={it.ariaLabel || it.label}
                         data-index={idx + 1}
-                        onClick={closeMenu}
+                        onClick={() => closeMenu(false)}
                       >
                         <span className="sm-panel-itemLabel">{it.label}</span>
                       </a>

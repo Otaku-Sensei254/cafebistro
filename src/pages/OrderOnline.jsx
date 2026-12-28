@@ -19,7 +19,7 @@ export default function OrderOnline({ addToCart, cartCount, onCartToggle }) {
           <div>
             <span className="eyebrow eyebrow-light">Delivery &amp; Collection</span>
             <h1>Order Online</h1>
-            <p>Pick your favourites below and slide to confirm at checkout. Payments are simulated in this demo.</p>
+            <p>Pick your favourites below and slide to confirm your order at checkout.</p>
           </div>
           <button
             type="button"
@@ -34,43 +34,24 @@ export default function OrderOnline({ addToCart, cartCount, onCartToggle }) {
         </div>
       </header>
 
+      <div className="order-categories-bar">
+        <div className="order-categories-inner" role="tablist" aria-label="Order menu categories">
+          {MENU_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              key={cat}
+              role="tab"
+              aria-selected={selectedCategory === cat}
+              className={`cat-btn${selectedCategory === cat ? ' active' : ''}`}
+              onClick={() => setSelectedCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="order-container">
-        <aside className="category-sidebar">
-          <h3>Categories</h3>
-          <div className="category-list">
-            {MENU_CATEGORIES.map((cat) => (
-              <button
-                type="button"
-                key={cat}
-                className={`cat-btn${selectedCategory === cat ? ' active' : ''}`}
-                onClick={() => setSelectedCategory(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="sidebar-meta">
-            <div className="delivery-info">
-              <MapPin size={16} strokeWidth={1.8} className="info-icon" />
-              <div>
-                <div className="info-label">Pickup / Delivery</div>
-                <div className="info-value">{BUSINESS.location}</div>
-              </div>
-            </div>
-            <div className="delivery-info">
-              <Clock size={16} strokeWidth={1.8} className="info-icon" />
-              <div>
-                <div className="info-label">Hours</div>
-                <div className="info-value">{BUSINESS.hours}</div>
-              </div>
-            </div>
-            <div className="sidebar-note">
-              <p><strong>Simulated payments:</strong> M-Pesa and cash on delivery options are available inside your cart checkout.</p>
-            </div>
-          </div>
-        </aside>
-
         <main className="order-menu-list">
           <div className="order-section-title">
             <h2>{selectedCategory}</h2>
@@ -111,6 +92,26 @@ export default function OrderOnline({ addToCart, cartCount, onCartToggle }) {
             ))}
           </div>
         </main>
+
+        <div className="order-info-strip">
+          <div className="delivery-info">
+            <MapPin size={16} strokeWidth={1.8} className="info-icon" />
+            <div>
+              <div className="info-label">Pickup / Delivery</div>
+              <div className="info-value">{BUSINESS.location}</div>
+            </div>
+          </div>
+          <div className="delivery-info">
+            <Clock size={16} strokeWidth={1.8} className="info-icon" />
+            <div>
+              <div className="info-label">Hours</div>
+              <div className="info-value">{BUSINESS.hours}</div>
+            </div>
+          </div>
+          <div className="order-payment-strip">
+            <strong>Payment options:</strong> M-Pesa and cash on delivery or pickup available at checkout.
+          </div>
+        </div>
       </div>
 
       {cartCount > 0 && (

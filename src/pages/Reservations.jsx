@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Clock, MapPin, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
 import { BUSINESS } from '../data/menuData';
+import { PAGE_BANNERS } from '../utils/menuImages';
 import SlideCommit from '../components/SlideCommit';
 import './Reservations.css';
 
@@ -48,8 +49,11 @@ export default function Reservations() {
   if (submitted) {
     return (
       <div className="reservation-page">
-        <header className="res-header">
-          <span className="eyebrow">Table Booking</span>
+        <header
+          className="page-hero-banner"
+          style={{ backgroundImage: `url(${PAGE_BANNERS.reservations})` }}
+        >
+          <span className="eyebrow eyebrow-light">Table Booking</span>
           <h1>Reservation Request</h1>
           <p>We will review your request and confirm shortly.</p>
         </header>
@@ -90,8 +94,11 @@ export default function Reservations() {
 
   return (
     <div className="reservation-page">
-      <header className="res-header">
-        <span className="eyebrow">Book Your Table</span>
+      <header
+        className="page-hero-banner"
+        style={{ backgroundImage: `url(${PAGE_BANNERS.reservations})` }}
+      >
+        <span className="eyebrow eyebrow-light">Book Your Table</span>
         <h1>Reserve a Table</h1>
         <p>Request a table at Cafe Bistro. Slide to confirm and our team will respond promptly.</p>
       </header>

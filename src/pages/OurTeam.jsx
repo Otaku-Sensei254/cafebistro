@@ -1,5 +1,6 @@
 import { ChefHat, Coffee, Users, Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { BUSINESS, TEAM } from '../data/menuData';
+import { PAGE_BANNERS } from '../utils/menuImages';
 import './OurTeam.css';
 
 const ROLE_ICONS = [ChefHat, Coffee, Users];
@@ -12,8 +13,11 @@ const ROLE_GRADIENTS = [
 export default function OurTeam() {
   return (
     <div className="team-page">
-      <header className="team-page-header">
-        <span className="eyebrow">People Behind The Craft</span>
+      <header
+        className="page-hero-banner"
+        style={{ backgroundImage: `url(${PAGE_BANNERS.ourTeam})` }}
+      >
+        <span className="eyebrow eyebrow-light">People Behind The Craft</span>
         <h1>Our Team</h1>
         <p>The dedicated people behind your favourite meals and coffee at Cafe Bistro.</p>
       </header>

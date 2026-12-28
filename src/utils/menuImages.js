@@ -49,6 +49,15 @@ export const HERO_IMAGE = heroImg;
 export const MENU_HERO_IMAGE = menuHeroImg;
 export const LOGO_IMAGE = logoImg;
 
+export const PAGE_BANNERS = {
+  reservations: heroImg,
+  ourStory: menuHeroImg,
+  gallery: creamcoffee,
+  ourTeam: espresso,
+  contact: heroImg,
+  careers: menuHeroImg,
+};
+
 export const ITEM_IMAGES = {
   // All Day Breakfast
   'full-english-breakfast': eggworld,

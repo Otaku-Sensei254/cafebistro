@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Coffee, Briefcase, CheckCircle2 } from 'lucide-react';
 import { CAREERS } from '../data/menuData';
+import { PAGE_BANNERS } from '../utils/menuImages';
 import './Careers.css';
 
 export default function Careers() {
@@ -9,8 +10,11 @@ export default function Careers() {
   if (submitted) {
     return (
       <div className="careers-page">
-        <header className="careers-page-header">
-          <span className="eyebrow">Join Our Team</span>
+        <header
+          className="page-hero-banner"
+          style={{ backgroundImage: `url(${PAGE_BANNERS.careers})` }}
+        >
+          <span className="eyebrow eyebrow-light">Join Our Team</span>
           <h1>Careers</h1>
           <p>Build your hospitality career at Cafe Bistro.</p>
         </header>
@@ -30,8 +34,11 @@ export default function Careers() {
 
   return (
     <div className="careers-page">
-      <header className="careers-page-header">
-        <span className="eyebrow">Join Our Team</span>
+      <header
+        className="page-hero-banner"
+        style={{ backgroundImage: `url(${PAGE_BANNERS.careers})` }}
+      >
+        <span className="eyebrow eyebrow-light">Join Our Team</span>
         <h1>Careers</h1>
         <p>{CAREERS.intro}</p>
       </header>

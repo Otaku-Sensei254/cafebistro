@@ -142,7 +142,7 @@ export function Cart({ items, onRemove, onClear, onClose }) {
                   </div>
                   <div className="summary-row delivery">
                     <span>Delivery fee</span>
-                    <span>Free (demo)</span>
+                    <span>Free</span>
                   </div>
                   <div className="summary-row total">
                     <span>Total</span>
@@ -158,7 +158,7 @@ export function Cart({ items, onRemove, onClear, onClose }) {
                   </button>
 
                   <p className="payment-note">
-                    Payments are simulated in this demo. M-Pesa is shown as the default option.
+                    Pay conveniently with M-Pesa or cash on delivery or pickup.
                   </p>
                 </div>
               </div>
@@ -205,7 +205,7 @@ export function Cart({ items, onRemove, onClear, onClose }) {
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
                 >
-                  <option value="mpesa">M-Pesa (simulated)</option>
+                  <option value="mpesa">M-Pesa</option>
                   <option value="cash">Cash on Delivery / Pickup</option>
                 </select>
               </div>
@@ -238,7 +238,7 @@ export function Cart({ items, onRemove, onClear, onClose }) {
                   holdMs={1200}
                 />
                 <p className="slide-hint">
-                  Drag the handle all the way right to confirm ({paymentMethod === 'mpesa' ? 'M-Pesa demo' : 'Cash'}).
+                  Drag the handle all the way right to confirm ({paymentMethod === 'mpesa' ? 'M-Pesa' : 'Cash'}).
                 </p>
               </div>
             </div>
@@ -268,7 +268,7 @@ export function Cart({ items, onRemove, onClear, onClose }) {
                 </div>
                 <div className="receipt-row">
                   <span>Payment</span>
-                  <strong>{paymentMethod === 'mpesa' ? 'M-Pesa (simulated)' : 'Cash'}</strong>
+                  <strong>{paymentMethod === 'mpesa' ? 'M-Pesa' : 'Cash'}</strong>
                 </div>
               </div>
               <button type="button" className="new-order-btn" onClick={handleReset}>

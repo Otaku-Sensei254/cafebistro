@@ -1,13 +1,16 @@
 import { Clock, MapPin, Coffee } from 'lucide-react';
 import { BUSINESS, ABOUT } from '../data/menuData';
-import { MENU_HERO_IMAGE } from '../utils/menuImages';
+import { MENU_HERO_IMAGE, PAGE_BANNERS } from '../utils/menuImages';
 import './OurStory.css';
 
 export default function OurStory() {
   return (
     <div className="story-page">
-      <header className="story-page-header">
-        <span className="eyebrow">Since {BUSINESS.established}</span>
+      <header
+        className="page-hero-banner"
+        style={{ backgroundImage: `url(${PAGE_BANNERS.ourStory})` }}
+      >
+        <span className="eyebrow eyebrow-light">Since {BUSINESS.established}</span>
         <h1>Our Story</h1>
         <p>Since 2015, Cafe Bistro has been a gathering place for great food, coffee and conversation in Nairobi.</p>
       </header>

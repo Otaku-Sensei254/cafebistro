@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../data/menuData';
-import { GALLERY_MEDIA } from '../utils/menuImages';
+import { GALLERY_MEDIA, PAGE_BANNERS } from '../utils/menuImages';
 import './Gallery.css';
 
 export default function Gallery() {
@@ -20,8 +20,11 @@ export default function Gallery() {
 
   return (
     <div className="gallery-page">
-      <header className="gallery-page-header">
-        <span className="eyebrow">Atmosphere &amp; Craft</span>
+      <header
+        className="page-hero-banner"
+        style={{ backgroundImage: `url(${PAGE_BANNERS.gallery})` }}
+      >
+        <span className="eyebrow eyebrow-light">Atmosphere &amp; Craft</span>
         <h1>Gallery</h1>
         <p>Food, interiors and everyday moments at Cafe Bistro, Nairobi.</p>
       </header>
