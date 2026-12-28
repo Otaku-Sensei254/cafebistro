@@ -1,0 +1,214 @@
+.story-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.story-page-header {
+  padding: 128px 24px 52px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(181, 101, 29, 0.08), transparent 46%),
+    linear-gradient(180deg, #faf8f5 0%, #f1ebe2 100%);
+  border-bottom: 1px solid var(--border, #e6dfd4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-page-header h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  margin: 0;
+}
+
+.story-page-header p {
+  font-size: 16.5px;
+  color: var(--text, #564639);
+  max-width: 580px;
+}
+
+.story-section-title {
+  font-size: 30px;
+  color: var(--text-h, #2f2218);
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+.timeline {
+  padding: 64px 24px;
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+}
+
+.timeline-list::before {
+  content: '';
+  position: absolute;
+  left: 33px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent-light, #b5651d) 0%, var(--border, #e6dfd4) 100%);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  min-width: 68px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent, #5a3e2b) 0%, var(--accent-deep, #3e281a) 100%);
+  color: #faf8f5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 3px solid var(--bg, #faf8f5);
+  box-shadow: 0 4px 12px rgba(62, 40, 26, 0.16);
+}
+
+.timeline-content {
+  background: #fff;
+  border: 1px solid var(--border-soft, #efeae1);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+}
+
+.timeline-content h3 {
+  font-family: var(--heading, 'Playfair Display', serif);
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: var(--accent, #5a3e2b);
+}
+
+.timeline-content p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text, #564639);
+}
+
+.summary-section {
+  padding: 64px 24px 80px;
+  background: #f4efe7;
+  border-top: 1px solid var(--border-soft, #efeae1);
+}
+
+.summary-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .summary-inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 52px;
+  }
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.summary-content h2 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.summary-content p {
+  font-size: 16px;
+  color: var(--text, #564639);
+}
+
+.highlight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-h, #2f2218);
+}
+
+.highlight-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--border, #e6dfd4);
+  color: var(--accent-light, #b5651d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.summary-photo-card {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #2f2218;
+  box-shadow: var(--shadow-lg);
+  border: 5px solid #fff;
+}
+
+.summary-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.summary-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 40px 24px 22px;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 19, 13, 0.88) 100%);
+  color: #faf8f5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-photo-overlay strong {
+  font-family: var(--heading, 'Playfair Display', serif);
+  font-size: 22px;
+  color: #fff;
+}
+
+.summary-photo-overlay p {
+  font-size: 13.5px;
+  color: rgba(250, 248, 245, 0.88);
+  margin: 0;
+}

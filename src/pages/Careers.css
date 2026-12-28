@@ -1,0 +1,242 @@
+.careers-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.careers-page-header {
+  padding: 128px 24px 52px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(181, 101, 29, 0.08), transparent 46%),
+    linear-gradient(180deg, #faf8f5 0%, #f1ebe2 100%);
+  border-bottom: 1px solid var(--border, #e6dfd4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.careers-page-header h1 {
+  font-size: clamp(2.1rem, 4.6vw, 3.1rem);
+  margin: 0;
+}
+
+.careers-page-header p {
+  font-size: 16.5px;
+  color: var(--text, #564639);
+  max-width: 560px;
+}
+
+.careers-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 48px 24px 80px;
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .careers-container {
+    grid-template-columns: 1fr 420px;
+    gap: 40px;
+    padding: 56px 32px 88px;
+    align-items: start;
+  }
+}
+
+.positions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.positions-section h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.position-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.position-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid var(--border-soft, #efeae1);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.position-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.position-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-light-soft, rgba(181, 101, 29, 0.12));
+  color: var(--accent-light, #b5651d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.position-name {
+  font-size: 15.5px;
+  color: var(--text-h, #2f2218);
+  font-weight: 600;
+}
+
+.position-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted, #867565);
+  background: var(--bg, #faf8f5);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.apply-note {
+  padding: 18px;
+  background: #fbf3e4;
+  border: 1px dashed #dfbe8f;
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: #7d5928;
+}
+
+.apply-note p {
+  margin: 0 0 6px;
+}
+
+.email-link {
+  color: var(--accent, #5a3e2b);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.apply-card {
+  background: #fff;
+  border: 1px solid var(--border-soft, #efeae1);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+
+.apply-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-light-soft, rgba(181, 101, 29, 0.12));
+  color: var(--accent-light, #b5651d);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.apply-card h2 {
+  font-size: 26px;
+  margin: 0 0 6px;
+}
+
+.apply-card > p {
+  font-size: 14.5px;
+  color: var(--muted, #867565);
+  margin: 0 0 22px;
+}
+
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.apply-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.apply-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h, #2f2218);
+}
+
+.apply-form input,
+.apply-form select,
+.apply-form textarea {
+  padding: 11px 14px;
+  border: 1px solid var(--border, #e6dfd4);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text-h, #2f2218);
+  background: var(--surface-soft, #fdfcfa);
+}
+
+.apply-form input:focus,
+.apply-form select:focus,
+.apply-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-light, #b5651d);
+  box-shadow: 0 0 0 3px rgba(181, 101, 29, 0.14);
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.careers-form-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted, #867565);
+  text-align: center;
+}
+
+.careers-confirmation {
+  max-width: 520px;
+  margin: 56px auto 84px;
+  padding: 40px 28px;
+  background: #fff;
+  border: 1px solid var(--border-soft, #efeae1);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.careers-success-mark {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: var(--success-bg, #e9f2e4);
+  color: var(--success, #3d7a23);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.careers-confirmation h2 {
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.careers-confirmation p {
+  font-size: 15px;
+  color: var(--text, #564639);
+  margin: 0 0 24px;
+}
